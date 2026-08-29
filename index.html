@@ -131,6 +131,8 @@
     <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.9 12h18.2M12 2.8c2.4 2.6 3.7 5.8 3.7 9.2S14.4 18.6 12 21.2c-2.4-2.6-3.7-5.8-3.7-9.2S9.6 5.4 12 2.8Z"/></symbol>
     <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
     <symbol id="i-arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.4 7H17v8.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.6L19 7.6"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 9.5 9.5L12 21.5 2.5 12Z"/><path d="M9.6 13.6v-2.2a1.8 1.8 0 0 1 1.8-1.8h3.4"/><path d="m13.2 8 1.8 1.6-1.8 1.7"/></symbol>
     <symbol id="i-liver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6c3.4-2.4 8-3 12.2-2.2 3 .6 5.4 2 5.4 4.2 0 2.6-2 4.6-4.6 5.6-3.2 1.3-6.2 2.6-8.4 2.6-2.4 0-4-1.6-4.6-4a12 12 0 0 1-.2-4.4Z"/><path d="M9.4 7.2c-.5 3 .2 6.6 1.6 9.4M16.4 16c-.4-2.2-.3-4.6.4-6.8"/></symbol>
@@ -142,11 +144,127 @@
 
 <a class="sr-only" href="#main">Skip to main content</a>
 
-<!-- ============ BRAND MARK ============ -->
-<a class="brandmark" id="brandmark" href="#top" aria-label="Advitya Healthcares - HPB Surgery">
-  <img src="images/advitya_logo_nav.png" alt="Advitya Healthcares logo" width="234" height="200">
-  <span class="brandmark__text"><b>Advitya Healthcares</b><small>Science for Humanity</small></span>
-</a>
+<!-- ============ SITE HEADER ============ -->
+<header class="site-head" id="site-head">
+  <div class="site-head__inner">
+    <a class="site-head__brand" href="#top" aria-label="Advitya Healthcares - HPB Surgery">
+      <img src="images/advitya_logo_nav.png" alt="Advitya Healthcares logo" width="234" height="200">
+      <span class="site-head__text"><b>Advitya Healthcares</b><small>Science for Humanity</small></span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU (hidden on desktop) ============ -->
+<button class="mmenu__open" type="button" id="mmenu-open"
+        aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+  <svg aria-hidden="true"><use href="#i-menu"/></svg>
+</button>
+
+<div class="mmenu__scrim" id="mmenu-scrim" hidden></div>
+
+<nav class="mmenu" id="mmenu" aria-label="Mobile" aria-hidden="true">
+  <div class="mmenu__head">
+    <span class="mmenu__title">HPB Surgery</span>
+    <button class="mmenu__close" type="button" id="mmenu-close" aria-label="Close menu">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <ul class="mmenu__list">
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#about">About HPB Surgery</a></li>
+    <li><a href="#what-is-hpb">What Is HPB Surgery?</a></li>
+
+    <li class="mmenu__group">
+      <button class="mmenu__gbtn" type="button" aria-expanded="false">
+        <svg class="mmenu__gicon" aria-hidden="true"><use href="#i-organ"/></svg>
+        <span>HPB Conditions</span>
+        <svg class="mmenu__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <ul class="mmenu__sub">
+        <li><a href="#conditions">Conditions We Treat</a></li>
+        <li><a href="#symptoms">Warning Symptoms</a></li>
+      </ul>
+    </li>
+
+    <li class="mmenu__group">
+      <button class="mmenu__gbtn" type="button" aria-expanded="false">
+        <svg class="mmenu__gicon" aria-hidden="true"><use href="#i-tools"/></svg>
+        <span>Treatments</span>
+        <svg class="mmenu__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <ul class="mmenu__sub">
+        <li><a href="#pancreatic-cancer">Pancreatic Cancer Surgery</a></li>
+        <li><a href="#whipple">Whipple Procedure</a></li>
+        <li><a href="#pancreatic-surgery">Other Pancreatic Surgeries</a></li>
+        <li><a href="#biliary">Gallbladder &amp; Biliary Surgery</a></li>
+        <li><a href="#liver">Liver Surgery</a></li>
+      </ul>
+    </li>
+
+    <li class="mmenu__group">
+      <button class="mmenu__gbtn" type="button" aria-expanded="false">
+        <svg class="mmenu__gicon" aria-hidden="true"><use href="#i-heart"/></svg>
+        <span>Recovery &amp; FAQs</span>
+        <svg class="mmenu__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <ul class="mmenu__sub">
+        <li><a href="#journey">HPB Care Journey</a></li>
+        <li><a href="#experience">What to Expect</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#why">Why Advitya Healthcares</a></li>
+    <li><a href="#locations">Locations</a></li>
+  </ul>
+</nav>
+
+<!-- ============ LANGUAGE SWITCHER ============ -->
+<div class="lang notranslate" id="lang" translate="no">
+  <button class="lang__btn" type="button" id="lang-btn"
+          aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+    <svg class="lang__globe" aria-hidden="true"><use href="#i-globe"/></svg>
+    <span class="lang__cur" id="lang-cur">English</span>
+    <svg class="lang__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </button>
+
+  <ul class="lang__menu" id="lang-menu" role="listbox" aria-label="Select language" tabindex="-1">
+    <li role="option" tabindex="0" data-lang="en" aria-selected="true">
+      <span>English</span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="bn" aria-selected="false">
+      <span>Bengali <i>বাংলা</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="gu" aria-selected="false">
+      <span>Gujarati <i>ગુજરાતી</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="hi" aria-selected="false">
+      <span>Hindi <i>हिन्दी</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="kn" aria-selected="false">
+      <span>Kannada <i>ಕನ್ನಡ</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="ml" aria-selected="false">
+      <span>Malayalam <i>മലയാളം</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="mr" aria-selected="false">
+      <span>Marathi <i>मराठी</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="or" aria-selected="false">
+      <span>Odia <i>ଓଡ଼ିଆ</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="ta" aria-selected="false">
+      <span>Tamil <i>தமிழ்</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+    <li role="option" tabindex="0" data-lang="te" aria-selected="false">
+      <span>Telugu <i>తెలుగు</i></span><svg class="lang__tick" aria-hidden="true"><use href="#i-tick"/></svg>
+    </li>
+  </ul>
+</div>
+
+<!-- Google Translate engine: its own UI is hidden, ours drives it -->
+<div id="google_translate_element" aria-hidden="true"></div>
 
 <main id="main">
 
@@ -168,7 +286,7 @@
         </button>
       </div>
 
-      <p class="phero__reg" style="font-size:.98rem;margin:-6px 0 14px">Hepato-Pancreato-Biliary Surgery</p>
+      <p class="phero__sub">Hepato-Pancreato-Biliary Surgery</p>
 
       <ul class="facts">
         <li><b>Specialist Hepato-Pancreato-Biliary Surgical Care</b></li>
@@ -1154,5 +1272,22 @@
 </div>
 
 <script src="js/main.js" defer></script>
+
+<!-- Google Translate engine. Its own widget is hidden by CSS; the custom
+     switcher above drives it. Loaded last so it never blocks the page, and
+     guarded so a blocked/offline request cannot throw. -->
+<script>
+  window.googleTranslateElementInit = function () {
+    try {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,bn,gu,hi,kn,ml,mr,or,ta,te',
+        autoDisplay: false
+      }, 'google_translate_element');
+    } catch (e) { /* engine unavailable - page stays in English */ }
+  };
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+        async onerror="void 0"></script>
 </body>
 </html>

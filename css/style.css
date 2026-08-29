@@ -988,30 +988,6 @@ body.modal-open{overflow:hidden}
 #locations{padding-bottom:clamp(34px,4vw,58px)}
 
 
-/* ---------- 30. Fixed brand mark ---------- */
-.brandmark{
-  position:fixed;top:clamp(12px,1.6vw,18px);left:clamp(12px,2.4vw,30px);z-index:960;
-  display:inline-flex;align-items:center;gap:12px;
-  background:rgba(255,255,255,.95);border:1px solid rgba(156,36,48,.12);
-  border-radius:14px;padding:9px 18px 9px 12px;
-  box-shadow:0 10px 26px rgba(61,10,15,.18);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
-  transition:padding .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,transform .28s;
-}
-.brandmark:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(61,10,15,.22)}
-.brandmark img{height:44px;width:auto;transition:height .28s cubic-bezier(.2,.7,.3,1)}
-.brandmark__text{display:flex;flex-direction:column;line-height:1.15;transition:opacity .22s,max-width .3s}
-.brandmark__text b{font-family:var(--font-head);font-weight:800;font-size:.98rem;color:var(--maroon-800);letter-spacing:-.02em}
-.brandmark__text small{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-600)}
-.brandmark.is-compact{padding:8px 12px}
-.brandmark.is-compact img{height:38px}
-.brandmark.is-compact .brandmark__text{opacity:0;max-width:0;overflow:hidden}
-@media (max-width:760px){
-  .brandmark{padding:8px 12px;border-radius:12px}
-  .brandmark img{height:36px}
-  .brandmark__text{display:none}
-}
-
 /* ==========================================================================
    31. HPB additions — header nav, drawer, and HPB-specific components
    ========================================================================== */
@@ -1137,3 +1113,511 @@ body.modal-open{overflow:hidden}
 /* ---------- 31m. Overflow safety ---------- */
 main,section,.wrap{min-width:0}
 img,iframe{max-width:100%}
+
+/* ==========================================================================
+   32. Mobile / tablet responsive hardening
+   Desktop (>=769px) is deliberately untouched by this block.
+   ========================================================================== */
+
+/* ---------- 32a. Global box + overflow guards ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
+img{max-width:100%;height:auto}
+video,iframe{max-width:100%}
+
+/* ---------- 32d. Tablet and below ---------- */
+@media (max-width:768px){
+
+  /* comfortable tap targets */
+  .phero__share{width:44px;height:44px}
+  .phero__pill{min-height:44px}
+  .about__toggle{min-height:44px;padding-block:8px}
+  .about__ask{min-height:44px}
+  .venue__links a{min-height:44px;align-items:center}
+  .loc-card__go{width:44px;height:44px}
+  .picker__btn{width:40px;height:44px}
+  .radio{min-height:48px}
+  .faq__q{min-height:56px}
+  .modal__back{min-height:44px}
+  .modal__go{min-height:48px}
+  .widget__actions a,.widget__actions button{min-height:52px}
+  .footer__links a{display:inline-block;min-height:40px;line-height:40px}
+
+  /* nothing under 12px on a phone */
+  .eyebrow{font-size:.78rem}
+  .proc__tag,.ocard__tag{font-size:.75rem}
+  .widget__note{font-size:.78rem}
+  .footer__brand span{font-size:.78rem}
+  .footer__brand > span > span{font-size:.78rem}
+  h1,.phero h1{font-size:clamp(1.95rem,4.6vw,2.4rem)}
+  .footer__contact a{display:inline-flex;align-items:center;min-height:40px}
+  .footer__legal a{display:inline-block;min-height:40px;line-height:40px}
+  a.inline{padding-block:6px}
+  .loc-card__text span{font-size:.82rem}
+  .tstep p{font-size:.9rem}
+
+  /* headings wrap instead of pushing the line box wide */
+  h1,h2,h3,h4{overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+  p,li,a,td,th{overflow-wrap:break-word}
+
+  /* anchor jumps must clear the floating brand mark */
+  :root{--header-h:66px}
+
+  /* hero portrait: fluid instead of fixed px, keeps its aspect ratio */
+  .phero__photo{width:100%;max-width:340px;height:auto;aspect-ratio:3/4}
+  .phero__photo img{width:100%;height:100%;object-fit:cover}
+
+  /* trim desktop-scale section padding */
+  :root{--section-y:clamp(42px,7vw,58px)}
+  .tl-section,.loc-section{padding-block:clamp(38px,6.5vw,54px)}
+}
+
+/* ---------- 32e. Phones ---------- */
+@media (max-width:480px){
+  /* responsive type scale: H1 32-40, H2 26-32, body 15-17 */
+  h1,.phero h1{font-size:clamp(2rem,8.6vw,2.5rem)}
+  h2{font-size:clamp(1.62rem,6.6vw,2rem)}
+  body{font-size:clamp(.95rem,4.1vw,1.0625rem)}
+
+  /* every card is full width, buttons never sit side by side */
+  .scard,.ccard,.ocard,.qcard,.wcard,.tstrip__item,.proc{width:100%}
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn-row .btn{width:100%}
+  .alert{flex-direction:column}
+  .alert .btn{width:100%}
+
+  /* forms fill the width and stay tappable */
+  .field input,.field select,.field textarea,.modal__field input{width:100%;min-height:48px}
+  .modal__field{min-height:52px}
+
+  /* comfortable gutters */
+  :root{--gutter:16px}
+  .section,.qband{padding-block:clamp(38px,9vw,50px)}
+}
+
+/* ---------- 32f. Small phones ---------- */
+@media (max-width:375px){
+
+  h1,.phero h1{font-size:clamp(2rem,8.9vw,2.2rem)}
+  .slot{width:58px}
+  .slot--time{width:64px}
+  .widget__head,.widget__body{padding-left:14px;padding-right:14px}
+  .mobile-cta a{font-size:.66rem;padding:9px 4px}
+  .venue__links{gap:6px 14px}
+}
+
+
+/* ==========================================================================
+   33. Hero — light premium medical treatment
+   Palette taken from the Advitya Healthcares logo:
+   deep maroon #780000, crimson #9C2430, rose #B43C54, coral #D86054 / #E46C54.
+   Roughly 75% warm neutral ground, 20% brand-tinted wash, 5% accent.
+   Structure, layout, content and images are untouched — colour only.
+   ========================================================================== */
+
+.phero{
+  color:var(--body);
+  overflow:hidden;                 /* keeps every decorative layer inside the section */
+  background:
+    /* warm brand glow, top-left, behind the portrait */
+    radial-gradient(46% 58% at 14% 18%, rgba(228,108,84,.13), transparent 62%),
+    /* crimson breath, top-right, behind the booking card */
+    radial-gradient(42% 55% at 88% 8%,  rgba(156,36,48,.09),  transparent 60%),
+    /* champagne pool along the lower edge */
+    radial-gradient(70% 46% at 50% 108%, rgba(216,96,84,.07), transparent 68%),
+    linear-gradient(135deg,#FFFFFF 0%,#FFFAF7 46%,#FBF5F1 78%,#F7F4F2 100%);
+  border-bottom:1px solid #F2E6E3;
+}
+
+/* decorative layer 1: soft dot field, top-right */
+.phero::before{
+  opacity:.5;
+  background:repeating-radial-gradient(circle at 78% 6%,rgba(156,36,48,.13) 0 1px,transparent 1px 32px);
+  -webkit-mask-image:radial-gradient(58% 86% at 80% 8%,#000,transparent 74%);
+  mask-image:radial-gradient(58% 86% at 80% 8%,#000,transparent 74%);
+}
+
+/* decorative layer 2: thin flowing arcs, bottom-left */
+.phero::after{
+  opacity:.5;
+  background:
+    repeating-radial-gradient(circle at 8% 116%,transparent 0 78px,rgba(216,96,84,.16) 78px 79px,transparent 79px 160px),
+    repeating-radial-gradient(circle at 8% 116%,transparent 0 38px,rgba(156,36,48,.10) 38px 39px,transparent 39px 120px);
+  -webkit-mask-image:radial-gradient(62% 84% at 12% 108%,#000,transparent 72%);
+  mask-image:radial-gradient(62% 84% at 12% 108%,#000,transparent 72%);
+}
+
+/* ---------- portrait: white card, soft brand glow behind ---------- */
+.phero__photo{
+  position:relative;background:#fff;
+  border:1px solid rgba(156,36,48,.10);border-radius:18px;padding:0;
+  /* the warm halo is a spread shadow, so the card can keep overflow:hidden
+     for its rounded corners without clipping the glow */
+  box-shadow:
+    0 1px 2px rgba(61,10,15,.05),
+    0 18px 42px rgba(61,10,15,.10),
+    0 0 68px 16px rgba(228,108,84,.16);
+}
+.phero__photo img{border-radius:17px}
+
+/* ---------- copy: charcoal for reading, brand accent for signals ---------- */
+.phero__reg{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-head);font-weight:700;font-size:.74rem;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--crimson-600);
+}
+.phero__reg::before{
+  content:"";width:22px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--coral-500),var(--crimson-600));
+}
+.phero h1{color:var(--ink)}
+.phero__sub{
+  font-family:var(--font-head);font-weight:600;font-size:clamp(1rem,1.5vw,1.12rem);
+  color:var(--maroon-700);margin:-4px 0 16px;letter-spacing:-.01em;
+}
+
+.phero__share{color:var(--crimson-600);border:1px solid rgba(156,36,48,.16);background:#fff}
+.phero__share:hover{background:var(--crimson-050);border-color:var(--crimson-500)}
+
+.facts li{color:var(--body)}
+.facts li b{color:var(--ink);font-weight:700}
+
+.phero__rule{background:linear-gradient(90deg,rgba(156,36,48,.16),rgba(156,36,48,.05) 60%,transparent)}
+.phero__line{color:var(--ink);font-weight:500}
+.phero__line > svg{color:var(--crimson-600);opacity:1}
+.phero__line span::before{background:var(--coral-500);opacity:1}
+
+.phero__pill{color:var(--maroon-800);font-weight:600}
+.phero__pill i{border-color:rgba(31,168,85,.45);background:rgba(31,168,85,.08)}
+.phero__pill i svg{color:#1FA855}
+.phero__pill:hover i{background:rgba(31,168,85,.16)}
+
+/* ---------- booking card: floating premium panel ---------- */
+.widget{
+  border:1px solid rgba(156,36,48,.12);border-radius:16px;
+  box-shadow:0 1px 2px rgba(61,10,15,.04), 0 22px 50px rgba(61,10,15,.13);
+}
+.widget__head{
+  background:linear-gradient(135deg,#FFF8F5,#FDF1EE);
+  border-bottom:1px solid rgba(156,36,48,.10);position:relative;
+}
+.widget__head::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,var(--crimson-600),var(--coral-500) 62%,transparent);
+}
+
+/* helper text under each location was 3.7:1 on white - lift to AA */
+.radio span small{color:var(--body)}
+
+/* ---------- mobile: keep the glow contained and the ground calm ---------- */
+@media (max-width:760px){
+  .phero{
+    background:
+      radial-gradient(58% 40% at 18% 12%, rgba(228,108,84,.13), transparent 64%),
+      radial-gradient(62% 34% at 88% 4%,  rgba(156,36,48,.07),  transparent 62%),
+      linear-gradient(160deg,#FFFFFF 0%,#FFFAF7 52%,#FAF4F1 100%);
+  }
+  .phero::before{opacity:.35}
+  .phero::after{opacity:.35}
+  .phero__photo{
+    border-radius:16px;
+    box-shadow:
+      0 1px 2px rgba(61,10,15,.05),
+      0 14px 32px rgba(61,10,15,.10),
+      0 0 48px 12px rgba(228,108,84,.14);
+  }
+}
+
+
+/* ==========================================================================
+   34. Site header — logo only
+   One header across desktop, tablet and mobile. No nav, no ERP, no language
+   selector, no leftover containers. The logo is the only element it holds.
+   ========================================================================== */
+
+.site-head{
+  position:fixed;top:clamp(12px,1.6vw,20px);left:clamp(12px,2.4vw,30px);z-index:960;
+  width:auto;
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(156,36,48,.12);
+  border-radius:14px;
+  width:208px;height:56px;
+  box-shadow:0 10px 26px rgba(61,10,15,.16);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  transition:padding .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,transform .28s;
+}
+.site-head:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(61,10,15,.2)}
+
+.site-head__inner{
+  display:flex;align-items:center;
+  width:100%;height:100%;
+  padding:0 10px 0 9px;
+}
+
+.site-head__brand{
+  display:inline-flex;align-items:center;gap:8px;min-width:0;
+  text-decoration:none;
+}
+.site-head__brand img{
+  /* scales with the viewport, never cropped or stretched */
+  width:auto;height:40px;
+  display:block;flex:none;object-fit:contain;
+  transition:height .28s cubic-bezier(.2,.7,.3,1);
+}
+.site-head__text{display:flex;flex-direction:column;line-height:1.15;min-width:0;white-space:nowrap}
+.site-head__text b{
+  font-family:var(--font-head);font-weight:800;
+  font-size:.78rem;
+  color:var(--maroon-800);letter-spacing:-.02em;
+}
+.site-head__text small{
+  font-size:.5rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--coral-600);
+}
+
+/* the chip floats over the hero, so the hero keeps its own top clearance */
+:root{--header-h:74px}
+body{padding-top:0}
+.phero{padding-top:clamp(110px,9vw,124px)}
+
+@media (max-width:768px){
+  :root{--header-h:66px}
+  .phero{padding-top:104px}
+}
+@media (max-width:390px){
+  .phero{padding-top:100px}
+}
+@media (max-width:340px){
+  .site-head__text small{display:none}
+}
+
+/* ==========================================================================
+   35. Mobile menu — grouped panel
+   Flat links, collapsible groups with icon + chevron, thin crimson dividers.
+   Mobile and tablet only; desktop never renders it.
+   ========================================================================== */
+
+.mmenu__open,.mmenu__scrim,.mmenu{display:none}
+
+@media (max-width:768px){
+
+  /* trigger sits opposite the logo chip */
+  .mmenu__open{
+    position:fixed;top:clamp(12px,1.6vw,20px);right:clamp(12px,2.4vw,20px);z-index:961;
+    width:46px;height:46px;display:grid;place-items:center;
+    border:1px solid rgba(156,36,48,.12);border-radius:14px;cursor:pointer;
+    background:rgba(255,255,255,.95);color:var(--maroon-800);
+    box-shadow:0 10px 26px rgba(61,10,15,.16);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+    transition:border-color .2s,color .2s;
+  }
+  .mmenu__open:hover{border-color:var(--crimson-500);color:var(--crimson-600)}
+  .mmenu__open svg{width:23px;height:23px}
+
+  .mmenu__scrim{
+    display:block;position:fixed;inset:0;z-index:962;
+    background:rgba(40,20,25,.10);
+    opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility .22s;
+  }
+  .mmenu__scrim.is-open{opacity:1;visibility:visible}
+
+  /* ---------- panel ---------- */
+  .mmenu{
+    display:block;position:fixed;top:12px;right:10px;z-index:964;
+    width:calc(100% - 20px);max-width:304px;
+    max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:#fff;border-radius:16px;
+    box-shadow:0 10px 35px rgba(40,20,25,.18);
+    opacity:0;visibility:hidden;transform:translate3d(6px,-8px,0);
+    transition:opacity .22s ease-out,transform .22s ease-out,visibility .22s;
+  }
+  .mmenu.is-open{opacity:1;visibility:visible;transform:none}
+  .mmenu::-webkit-scrollbar{width:5px}
+  .mmenu::-webkit-scrollbar-thumb{background:rgba(156,36,48,.22);border-radius:5px}
+  .mmenu{scrollbar-width:thin;scrollbar-color:rgba(156,36,48,.22) transparent}
+
+  /* ---------- title row ---------- */
+  .mmenu__head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 12px 14px 16px;
+    border-bottom:1px solid rgba(156,36,48,.15);
+  }
+  .mmenu__title{
+    font-family:var(--font-head);font-weight:700;font-size:.98rem;
+    color:var(--crimson-600);letter-spacing:-.01em;
+  }
+  .mmenu__close{
+    width:38px;height:38px;flex:none;display:grid;place-items:center;
+    border:1px solid rgba(156,36,48,.18);border-radius:10px;background:#fff;
+    color:#2A2A2E;cursor:pointer;transition:border-color .2s,color .2s;
+  }
+  .mmenu__close:hover{border-color:var(--crimson-500);color:var(--crimson-600)}
+  .mmenu__close svg{width:17px;height:17px}
+
+  /* ---------- rows ---------- */
+  .mmenu__list{list-style:none;margin:0;padding:0}
+  .mmenu__list > li{margin:0;border-bottom:1px solid rgba(156,36,48,.15)}
+  .mmenu__list > li:last-child{border-bottom:0}
+
+  .mmenu__list > li > a{
+    display:flex;align-items:center;min-height:48px;padding:9px 16px;
+    font-family:var(--font-body);font-weight:500;font-size:.93rem;line-height:1.35;
+    color:#23232A;text-decoration:none;transition:color .18s,background .18s;
+  }
+  .mmenu__list > li > a:hover{color:var(--crimson-600);background:rgba(156,36,48,.04)}
+  .mmenu__list > li > a.is-current{color:var(--crimson-600);font-weight:600}
+
+  /* ---------- collapsible group ---------- */
+  .mmenu__gbtn{
+    width:100%;display:flex;align-items:center;gap:10px;
+    min-height:50px;padding:9px 16px;
+    border:0;background:none;cursor:pointer;text-align:left;
+    font-family:var(--font-head);font-weight:700;font-size:.93rem;
+    color:#1E1E24;transition:color .18s,background .18s;
+  }
+  .mmenu__gbtn:hover{color:var(--crimson-600);background:rgba(156,36,48,.04)}
+  .mmenu__gicon{width:17px;height:17px;flex:none;color:var(--crimson-600)}
+  .mmenu__gbtn > span{flex:1;min-width:0}
+  .mmenu__chev{width:14px;height:14px;flex:none;color:#6C6C77;transition:transform .22s ease-out}
+  .mmenu__group.is-open .mmenu__chev{transform:rotate(180deg)}
+
+  .mmenu__sub{
+    list-style:none;margin:0;padding:0;
+    max-height:0;overflow:hidden;background:#FCF7F6;
+    transition:max-height .26s ease-out;
+  }
+  .mmenu__group.is-open .mmenu__sub{max-height:480px}
+  .mmenu__sub li + li{border-top:1px solid rgba(156,36,48,.10)}
+  .mmenu__sub a{
+    display:flex;align-items:center;min-height:44px;padding:8px 16px 8px 43px;
+    font-size:.87rem;color:#3A3A42;text-decoration:none;transition:color .18s;
+  }
+  .mmenu__sub a:hover{color:var(--crimson-600)}
+
+  body.mmenu-open{overflow:hidden}
+}
+
+@media (max-width:390px){
+  .mmenu__open{width:42px;height:42px;border-radius:12px}
+  .mmenu__open svg{width:21px;height:21px}
+  .mmenu{max-width:288px}
+  .mmenu__list > li > a,.mmenu__gbtn{font-size:.9rem;padding-inline:14px}
+  .mmenu__sub a{padding-left:41px}
+}
+
+@media (min-width:769px){
+  .mmenu__open,.mmenu__scrim,.mmenu{display:none !important}
+}
+
+/* ==========================================================================
+   36. Language switcher
+   Custom control on top of the Google Translate engine; the engine's own
+   widget, banner and tooltip are suppressed entirely.
+   ========================================================================== */
+
+/* ---------- 36a. suppress every piece of Google's default UI ---------- */
+#google_translate_element,
+.goog-te-banner-frame,
+.goog-te-gadget,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-text-highlight{
+  display:none !important;
+  visibility:hidden !important;
+}
+.skiptranslate{display:none !important}
+/* Google pushes the page down by the banner height - undo it */
+body{top:0 !important;position:static !important}
+/* it also marks translated runs with a yellow highlight */
+font[style]{background:none !important;box-shadow:none !important}
+
+/* ---------- 36b. the control ---------- */
+.lang{
+  position:fixed;top:clamp(12px,1.6vw,20px);right:clamp(12px,2.4vw,30px);z-index:961;
+  font-family:var(--font-head);
+}
+
+.lang__btn{
+  display:inline-flex;align-items:center;gap:8px;
+  height:38px;padding:0 12px;
+  border:1px solid rgba(156,36,48,.14);border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.95);color:var(--maroon-800);
+  font-family:inherit;font-weight:700;font-size:.86rem;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(61,10,15,.16);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  transition:border-color .2s,color .2s,box-shadow .2s;
+}
+.lang__btn:hover{border-color:var(--crimson-500);color:var(--crimson-600)}
+.lang__globe{width:17px;height:17px;flex:none;color:var(--crimson-600)}
+.lang__cur{white-space:nowrap}
+.lang__chev{width:13px;height:13px;flex:none;color:var(--muted);transition:transform .22s ease-out}
+.lang.is-open .lang__chev{transform:rotate(180deg)}
+
+/* ---------- 36c. the dropdown ---------- */
+.lang__menu{
+  position:absolute;top:calc(100% + 8px);right:0;
+  min-width:212px;max-width:calc(100vw - 24px);
+  max-height:min(420px,calc(100vh - 96px));overflow-y:auto;overscroll-behavior:contain;
+  margin:0;padding:6px;list-style:none;
+  background:#fff;border:1px solid rgba(156,36,48,.12);border-radius:14px;
+  box-shadow:0 18px 44px rgba(40,20,25,.18);
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .22s ease-out,transform .22s ease-out,visibility .22s;
+}
+.lang.is-open .lang__menu{opacity:1;visibility:visible;transform:none}
+.lang__menu::-webkit-scrollbar{width:5px}
+.lang__menu::-webkit-scrollbar-thumb{background:rgba(156,36,48,.22);border-radius:5px}
+.lang__menu{scrollbar-width:thin;scrollbar-color:rgba(156,36,48,.22) transparent}
+
+.lang__menu li{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:44px;padding:8px 12px;border-radius:9px;cursor:pointer;
+  font-family:var(--font-body);font-weight:500;font-size:.9rem;color:#23232A;
+  transition:background .16s,color .16s;
+}
+.lang__menu li i{font-style:normal;color:var(--muted)}
+.lang__menu li:hover,
+.lang__menu li:focus-visible{background:rgba(156,36,48,.06);color:var(--crimson-600);outline:none}
+.lang__menu li:hover i{color:var(--crimson-500)}
+
+.lang__tick{width:16px;height:16px;flex:none;color:var(--crimson-600);opacity:0;transition:opacity .16s}
+.lang__menu li[aria-selected="true"]{color:var(--crimson-600);font-weight:600}
+.lang__menu li[aria-selected="true"] i{color:var(--crimson-500)}
+.lang__menu li[aria-selected="true"] .lang__tick{opacity:1}
+
+/* ---------- 36d. mobile: sit beside the hamburger, never overlap it ---------- */
+@media (max-width:768px){
+  .lang{right:calc(clamp(12px,2.4vw,20px) + 46px + 8px)}
+  .lang__btn{height:38px;padding:0 10px;gap:6px;font-size:.82rem}
+  .lang__globe{width:16px;height:16px}
+  .lang__menu{min-width:196px}
+}
+
+@media (max-width:480px){
+  /* the label collapses to the code so the row stays clear of the logo chip */
+  .lang__cur{display:none}
+  .lang__btn::after{
+    content:attr(data-code);order:1;
+    font-weight:700;font-size:.8rem;letter-spacing:.04em;
+  }
+  .lang__chev{order:2}
+  .lang__btn{width:66px;height:38px;padding:0 7px;gap:3px;justify-content:center}
+}
+
+/* the 208px chip needs the pill to stay slim on the narrowest phones */
+@media (max-width:400px){
+  .lang__btn{padding:0 8px;gap:4px}
+  .lang__globe{width:15px;height:15px}
+  .lang__chev{width:11px;height:11px}
+}
+
+@media (max-width:390px){
+  .lang{right:calc(clamp(12px,2.4vw,20px) + 42px + 6px)}
+  .lang__btn{width:66px;height:38px;padding:0 6px;gap:3px}
+  .lang__globe{width:15px;height:15px}
+  .lang__chev{width:12px;height:12px}
+  .lang__menu{min-width:184px}
+}
